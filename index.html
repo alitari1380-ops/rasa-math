@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>رسا | دستیار هوشمند ریاضی پایه سوم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F7FF;
+      --card: #FFFFFF;
+      --primary: #4F46E5;
+      --primary-soft: #EEF2FF;
+      --secondary: #0EA5E9;
+      --accent: #F59E0B;
+      --accent-soft: #FEF3C7;
+      --success: #10B981;
+      --success-soft: #D1FAE5;
+      --gentle: #EC4899;
+      --gentle-soft: #FCE7F3;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --shadow: 0 12px 28px -6px rgba(79, 70, 229, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #F4F7FF;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(251, 191, 36, 0.18) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.14) 0%, transparent 34%),
+        radial-gradient(#CBD5E1 1.1px, transparent 1.1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Confetti Celebration Layer */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      font-size: 20px;
+      animation: confettiFall 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid #E0E7FF;
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #4F46E5, #0EA5E9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 24px;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .brand-title span {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .pwa-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-offline {
+      background: var(--success-soft);
+      color: #047857;
+    }
+
+    .badge-stars {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      color: #92400E;
+      font-size: 13px;
+      border: 2px solid #FBBF24;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.2);
+      transition: transform 0.25s;
+    }
+
+    .badge-stars.pop {
+      animation: starPop 0.5s ease;
+    }
+
+    @keyframes starPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    .btn-sound-toggle {
+      background: #F1F5F9;
+      border: 2px solid #E2E8F0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sound-toggle:hover {
+      background: #E2E8F0;
+    }
+
+    /* Container & Views */
+    .container {
+      max-width: 920px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      border: 2px solid #E0E7FF;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 18px;
+      background: #EEF2FF;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #C7D2FE;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #6366F1, #38BDF8, #34D399);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, transparent 60%);
+      border-radius: 999px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Mascot Bubble */
+    .mascot-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mascot-avatar {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #E0E7FF);
+      border: 4px solid #6366F1;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.22);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      animation: mascotFloat 3.4s ease-in-out infinite;
+    }
+
+    .mascot-avatar.mood-celebrate {
+      border-color: #10B981;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #D1FAE5);
+    }
+
+    .mascot-avatar.mood-think {
+      border-color: #F59E0B;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #FEF3C7);
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .mascot-avatar.bounce {
+      animation: bounce 0.65s ease;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-13px) scale(1.09) rotate(-4deg); }
+      70% { transform: translateY(-3px) scale(1.03) rotate(3deg); }
+    }
+
+    .speech-bubble {
+      flex: 1;
+      background: #FFFFFF;
+      border: 3px solid #C7D2FE;
+      border-radius: 24px;
+      border-top-right-radius: 6px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-audio {
+      background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+      color: var(--primary);
+      border: 2px solid #C7D2FE;
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .btn-audio:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: scale(1.04);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid #E0E7FF;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #EEF2FF, #E0F2FE);
+      color: var(--primary);
+      border: 1.5px solid #C7D2FE;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .story-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1E293B;
+      margin-bottom: 16px;
+      line-height: 1.85;
+    }
+
+    /* Kid-Friendly Math Whiteboard (BiDi-Safe) */
+    .math-display {
+      background: linear-gradient(135deg, #FFFDF7 0%, #EEF2FF 55%, #ECFEFF 100%);
+      border: 3px dashed #818CF8;
+      border-radius: 24px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+      box-shadow: inset 0 2px 10px rgba(99, 102, 241, 0.08);
+    }
+
+    .math-display::before {
+      content: "✨";
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 18px;
+    }
+
+    .math-display::after {
+      content: "🌟";
+      position: absolute;
+      bottom: 8px;
+      left: 12px;
+      font-size: 16px;
+    }
+
+    .math-expr-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+
+    .math-expr-wrap.dir-ltr { direction: ltr; }
+    .math-expr-wrap.dir-rtl { direction: rtl; }
+
+    .math-ltr-pill {
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 2px solid #C7D2FE;
+      border-radius: 16px;
+      padding: 4px 14px;
+      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.08);
+    }
+
+    .math-num {
+      color: #4338CA;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    .math-op {
+      color: #0EA5E9;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .math-arrow {
+      font-size: 24px;
+      display: inline-block;
+    }
+
+    .math-fa-chip {
+      direction: rtl;
+      font-size: 23px;
+      font-weight: 900;
+      color: #3730A3;
+      background: #FFFFFF;
+      border: 2px solid #C7D2FE;
+      border-radius: 16px;
+      padding: 6px 14px;
+      letter-spacing: 0;
+      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.08);
+    }
+
+    .math-num-inline {
+      color: #EC4899;
+      font-size: 26px;
+      margin: 0 2px;
+    }
+
+    .math-qbox {
+      display: inline-grid;
+      place-items: center;
+      min-width: 50px;
+      height: 50px;
+      padding: 0 12px;
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      color: #B45309;
+      border: 3px solid #F59E0B;
+      border-radius: 16px;
+      font-size: 30px;
+      box-shadow: 0 4px 0 #D97706;
+      animation: qPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes qPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    /* Tactile Playful Choice Buttons */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .choice-btn {
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      border-bottom-width: 7px;
+      border-radius: 22px;
+      padding: 18px 14px;
+      font-size: 26px;
+      font-weight: 900;
+      color: #1E293B;
+      cursor: pointer;
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .choice-btn:nth-child(1) { border-color: #93C5FD; background: linear-gradient(180deg, #FFFFFF, #EFF6FF); color: #1D4ED8; }
+    .choice-btn:nth-child(2) { border-color: #C4B5FD; background: linear-gradient(180deg, #FFFFFF, #F5F3FF); color: #6D28D9; }
+    .choice-btn:nth-child(3) { border-color: #FCD34D; background: linear-gradient(180deg, #FFFFFF, #FFFBEB); color: #B45309; }
+    .choice-btn:nth-child(4) { border-color: #F9A8D4; background: linear-gradient(180deg, #FFFFFF, #FDF2F8); color: #BE185D; }
+
+    .choice-btn:hover { transform: translateY(-3px) scale(1.01); }
+    .choice-btn:active { transform: translateY(3px); border-bottom-width: 3px; }
+
+    .choice-btn.correct {
+      background: linear-gradient(180deg, #D1FAE5, #A7F3D0) !important;
+      border-color: #10B981 !important;
+      color: #065F46 !important;
+      transform: scale(1.03);
+    }
+
+    .choice-btn.gentle-try {
+      background: linear-gradient(180deg, #FEF3C7, #FDE68A) !important;
+      border-color: #F59E0B !important;
+      color: #92400E !important;
+      animation: gentleShake 0.35s ease;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Interactive CPA Scaffolding Box */
+    .scaffold-box {
+      display: none;
+      margin-top: 22px;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFF7ED 100%);
+      border: 3px solid #FBBF24;
+      border-radius: 24px;
+      padding: 18px;
+      animation: fadeIn 0.35s ease;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.14);
+    }
+
+    .scaffold-box.visible {
+      display: block;
+    }
+
+    .scaffold-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .scaffold-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #B45309;
+    }
+
+    .scaffold-tag {
+      font-size: 11px;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .visual-stage {
+      background: #FFFFFF;
+      border: 2.5px dashed #FCD34D;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 12px 0;
+      min-height: 120px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .basket {
+      background: linear-gradient(180deg, #FFFFFF, #EEF2FF);
+      border: 2.5px solid #818CF8;
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 10px 14px;
+      min-width: 108px;
+      text-align: center;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .basket.empty {
+      background: #F8FAFC;
+      border-style: dashed;
+      border-bottom-width: 2.5px;
+      border-color: #94A3B8;
+      color: var(--muted);
+    }
+
+    .basket-items {
+      font-size: 22px;
+      letter-spacing: 2px;
+      min-height: 30px;
+    }
+
+    .basket-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-top: 5px;
+    }
+
+    .friend-card {
+      background: linear-gradient(180deg, #FFFFFF, #FDF2F8);
+      border: 2.5px solid #F472B6;
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 10px 12px;
+      min-width: 112px;
+      text-align: center;
+      animation: popIn 0.3s ease;
+    }
+
+    .friend-avatar {
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    .friend-name {
+      font-size: 13px;
+      font-weight: 900;
+      color: #9D174D;
+      margin-bottom: 4px;
+    }
+
+    .bowl-box {
+      width: 100%;
+      background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
+      border: 2.5px solid #FB923C;
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .star-pool {
+      width: 100%;
+      background: #F5F3FF;
+      border: 2px dashed #A78BFA;
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+    .chair-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      border: 2px solid transparent;
+      transition: all 0.25s;
+    }
+
+    .chair-row.lit {
+      background: linear-gradient(90deg, #D1FAE5, #ECFDF5);
+      border-color: #34D399;
+      transform: scale(1.01);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5, #6366F1);
+      color: #fff;
+      border: none;
+      border-bottom: 4px solid #3730A3;
+      border-radius: 16px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+    .btn-secondary {
+      background: #FFF;
+      color: var(--primary);
+      border: 2.5px solid #C7D2FE;
+      border-bottom-width: 4px;
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Completion Banner */
+    .complete-card {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .trophy-icon {
+      font-size: 68px;
+      margin-bottom: 10px;
+      animation: mascotFloat 2.4s ease-in-out infinite;
+    }
+
+    /* Teacher Dashboard & Heatmap */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-right: 5px solid var(--primary);
+    }
+
+    .kpi-box.green { border-right-color: var(--success); }
+    .kpi-box.amber { border-right-color: var(--accent); }
+    .kpi-box.pink { border-right-color: var(--gentle); }
+    .kpi-val { font-size: 24px; font-weight: 900; color: var(--text); }
+    .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
+    th, td { padding: 12px 10px; text-align: center; border-bottom: 1px solid var(--border); }
+    th { background: #F8FAFC; color: var(--muted); font-weight: 800; }
+    td:first-child, th:first-child { text-align: right; font-weight: 800; }
+
+    .heat-cell {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 78px;
+    }
+
+    .heat-green { background: #D1FAE5; color: #065F46; }
+    .heat-amber { background: #FEF3C7; color: #92400E; }
+    .heat-red { background: #FEE2E2; color: #991B1B; }
+    .heat-gray { background: #F1F5F9; color: #64748B; }
+    .live-row { background: #EEF2FF; }
+
+    .alert-box {
+      background: #FFF1F2;
+      border: 1.5px solid #FECDD3;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #881337;
+    }
+
+    /* Parent View */
+    .home-game-box {
+      background: linear-gradient(135deg, #ECFDF5, #F0F9FF);
+      border: 2.5px solid #6EE7B7;
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .meter-bar {
+      height: 16px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10B981, #0EA5E9);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Bottom Navigation (PWA App Bar) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 2px solid #E0E7FF;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      z-index: 40;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-btn {
+      flex: 1;
+      max-width: 220px;
+      border: none;
+      background: transparent;
+      border-radius: 16px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-icon { font-size: 20px; }
+
+    @media (max-width: 600px) {
+      .math-num { font-size: 28px; }
+      .math-op { font-size: 24px; }
+      .math-fa-chip { font-size: 18px; padding: 5px 10px; }
+      .math-qbox { min-width: 42px; height: 42px; font-size: 24px; }
+      .choice-btn { font-size: 22px; padding: 15px 12px; }
+      .mascot-avatar { width: 62px; height: 62px; }
+      .story-text { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Layer -->
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">🦉</div>
+        <div class="brand-title">
+          <h1>سامانه هوشمند رسا (RASA)</h1>
+          <span>یادگیری تطبیقی ضرب و تقسیم • پایه سوم ابتدایی</span>
+        </div>
+      </div>
+      <div class="pwa-badges">
+        <button class="btn-sound-toggle" id="btn-sound-toggle" onclick="toggleSound()" title="قطع و وصل صدای افکت‌ها">🔔 صدا روشن</button>
+        <span class="badge badge-stars" id="star-badge">⭐ <span id="star-count">۰</span> ستاره</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: STUDENT ==================== -->
+    <section id="view-student" class="view-section active">
+      <div class="progress-wrap">
+        <span class="progress-label" id="progress-text">🚀 چالش ۱ از ۵</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span style="font-size:12px; color:var(--muted); font-weight:800;">⏱ ۷ دقیقه</span>
+      </div>
+
+      <!-- Mascot & Audio Bar -->
+      <div class="mascot-bar">
+        <div class="mascot-avatar" id="mascot-avatar" aria-label="شخصیت رسا">
+          <svg id="mascot-svg" width="56" height="56" viewBox="0 0 64 64" fill="none">
+            <!-- Ear tufts -->
+            <path d="M13 22L20 9L28 17" fill="#4F46E5"/>
+            <path d="M51 22L44 9L36 17" fill="#4F46E5"/>
+            <!-- Head -->
+            <circle cx="32" cy="35" r="24" fill="#6366F1"/>
+            <ellipse cx="32" cy="43" rx="15" ry="13" fill="#EEF2FF"/>
+            <!-- Rosy Cheeks -->
+            <circle cx="17" cy="39" r="3.5" fill="#FDA4AF" opacity="0.85"/>
+            <circle cx="47" cy="39" r="3.5" fill="#FDA4AF" opacity="0.85"/>
+            <!-- Eyes (Normal) -->
+            <g id="eyes-normal">
+              <circle cx="23.5" cy="31" r="6.5" fill="#FFFFFF" stroke="#312E81" stroke-width="2.5"/>
+              <circle cx="40.5" cy="31" r="6.5" fill="#FFFFFF" stroke="#312E81" stroke-width="2.5"/>
+              <circle cx="24" cy="31" r="2.8" fill="#1E293B"/>
+              <circle cx="40" cy="31" r="2.8" fill="#1E293B"/>
+              <circle cx="25.2" cy="29.6" r="1.1" fill="#FFFFFF"/>
+              <circle cx="41.2" cy="29.6" r="1.1" fill="#FFFFFF"/>
+            </g>
+            <!-- Eyes (Happy) -->
+            <g id="eyes-happy" style="display:none;">
+              <path d="M18 32C20 27 27 27 29 32" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M35 32C37 27 44 27 46 32" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+            <!-- Beak -->
+            <path d="M29 37L32 43L35 37H29Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.2" stroke-linejoin="round"/>
+            <!-- Smile -->
+            <path d="M26 47C29 50 35 50 38 47" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="speech-bubble">
+          <span id="mascot-msg">سلام قهرمان! من «رسا» هستم 🦉 قراره با هم بدون هیچ استرسی ۵ تا معمای باحال حل کنیم!</span>
+          <button class="btn-audio" onclick="speakCurrent()" title="خواندن صوتی سوال">🔊 بشنو</button>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="card" id="question-card">
+        <span class="skill-pill" id="q-skill">🍎 درک مفهوم ضرب</span>
+        <p class="story-text" id="q-story"></p>
+        <div class="math-display">
+          <div id="q-expr"></div>
+        </div>
+
+        <div class="choices-grid" id="choices-grid"></div>
+
+        <div class="action-row">
+          <button class="btn-secondary" onclick="triggerHelp()">💡 راهنمای تصویری می‌خوام</button>
+          <button class="btn-primary" id="btn-next" style="display:none;" onclick="nextQuestion()">بریم چالش بعدی ⬅️</button>
+        </div>
+
+        <!-- Adaptive CPA Scaffolding Container -->
+        <div class="scaffold-box" id="scaffold-box">
+          <div class="scaffold-header">
+            <span class="scaffold-title" id="scaffold-title">🎨 بیا با هم تصویرش رو بسازیم!</span>
+            <span class="scaffold-tag" id="scaffold-tag">داربست‌بندی تصویری (CPA)</span>
+          </div>
+          <p id="scaffold-desc" style="font-size:13px; color:#78350F; font-weight:700;"></p>
+          <div class="visual-stage" id="visual-stage"></div>
+          <div style="text-align:center;">
+            <button class="btn-primary" id="scaffold-action-btn" onclick="stepScaffold()">بزن روش تا ببینی!</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completion Card -->
+      <div class="card complete-card" id="complete-card" style="display:none;">
+        <div class="trophy-icon">🏆</div>
+        <h2 style="color:var(--primary); font-size:23px; font-weight:900; margin-bottom:8px;">آفرین به پشتکار و تلاشت!</h2>
+        <p style="color:var(--muted); font-size:14px; max-width:520px; margin:0 auto 20px;">
+          امروز تمام ۵ چالش ضرب و تقسیم را کامل کردی. هر وقت روی مفهومی مکث کردی و دوباره تلاش کردی، مغزت قوی‌تر شد!
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="switchView('teacher')">📊 دیدن نقشه حرارتی در داشبورد معلم</button>
+          <button class="btn-secondary" onclick="switchView('parent')">🏡 دیدن بازی خانگی در گزارش والدین</button>
+          <button class="btn-secondary" onclick="resetDemo()">🔄 شروع مجدد تمرین</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TEACHER DASHBOARD ==================== -->
+    <section id="view-teacher" class="view-section">
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-val">۲۸ نفر</div>
+          <div class="kpi-lbl">دانش‌آموزان فعال کلاس سوم الف</div>
+        </div>
+        <div class="kpi-box green">
+          <div class="kpi-val" id="kpi-mastery">۷۴٪</div>
+          <div class="kpi-lbl">میانگین تسلط مفهومی فصل ۴</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-val">۶ نفر</div>
+          <div class="kpi-lbl">نیازمند تمرین جبرانی تقسیم با باقی‌مانده</div>
+        </div>
+        <div class="kpi-box pink">
+          <div class="kpi-val">۱ نفر</div>
+          <div class="kpi-lbl">هشدار غربالگری محرمانه (نیاز به بررسی)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:17px; font-weight:900; color:var(--primary);">🗺️ نقشه حرارتی زنده کلاس (فصل ضرب و تقسیم)</h2>
+            <p style="font-size:12px; color:var(--muted);">ردیف اول به‌صورت آنی بر اساس پاسخ‌ها و خطاهای شما در بخش دانش‌آموز به‌روزرسانی می‌شود.</p>
+          </div>
+          <span class="badge badge-offline">به‌روزرسانی زنده</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>نام دانش‌آموز</th>
+                <th>مفهوم ضرب</th>
+                <th>خاصیت صفر و یک</th>
+                <th>مسئله کلامی</th>
+                <th>رابطه ضرب و تقسیم</th>
+                <th>تقسیم با باقی‌مانده</th>
+              </tr>
+            </thead>
+            <tbody id="heatmap-body"></tbody>
+          </table>
+        </div>
+
+        <div class="alert-box">
+          <strong>🔎 گزارش غربالگری هوشمند و محرمانه (بدون برچسب‌زنی به کودک):</strong><br/>
+          الگوی پاسخ‌دهی <strong>«پارسا رضایی»</strong> طی ۳ هفته متوالی نشان‌دهنده خطای پایدار در درک حس عددی و ارزش مکانی است. پیشنهاد می‌شود پیش از جمع‌بندی فصل، جلسه گفت‌وگوی کوتاه با والدین و مشاور مدرسه برای ارزیابی تخصصی اختلال یادگیری ریاضی تنظیم شود.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px; font-weight:900; color:var(--text); margin-bottom:8px;">🎯 بسته پیشنهادی مداخله کلاسی فردا (تولیدشده توسط موتور رسا)</h3>
+        <p id="teacher-recommendation" style="font-size:14px; color:var(--muted);"></p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PARENT REPORT ==================== -->
+    <section id="view-parent" class="view-section">
+      <div class="card">
+        <span class="skill-pill">🏡 گزارش همراهی خانواده • به زبان ساده</span>
+        <h2 style="font-size:19px; font-weight:900; color:var(--primary); margin-bottom:10px;">عملکرد امروز فرزند شما در «رسا»</h2>
+        <p id="parent-summary" style="font-size:14px; color:var(--text); margin-bottom:16px;"></p>
+
+        <div style="background:#F8FAFC; border-radius:16px; padding:14px 16px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+            <span>شاخص خودکارآمدی و پشتکار (عدم تسلیم پس از خطا)</span>
+            <span id="efficacy-percent" style="color:var(--success);">۸۵٪</span>
+          </div>
+          <div class="meter-bar">
+            <div class="meter-fill" id="efficacy-bar" style="width:85%;"></div>
+          </div>
+          <span style="font-size:11px; color:var(--muted);">نکته تربیتی: لطفاً به‌جای گفتن «چقدر باهوشی»، بگویید «آفرین که با وجود سختی، راه حل رو پیدا کردی!»</span>
+        </div>
+
+        <div class="home-game-box">
+          <h3 style="font-size:16px; font-weight:900; color:#047857; margin-bottom:6px;">🎲 بازی ۵ دقیقه‌ای امشب در خانه (بدون نیاز به موبایل)</h3>
+          <p id="home-game-title" style="font-size:14px; font-weight:800; color:var(--text); margin-bottom:6px;"></p>
+          <p id="home-game-desc" style="font-size:13px; color:#334155;"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom App Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-student" onclick="switchView('student')">
+      <span class="nav-icon">🎮</span>
+      <span>محیط دانش‌آموز</span>
+    </button>
+    <button class="nav-btn" id="nav-teacher" onclick="switchView('teacher')">
+      <span class="nav-icon">📊</span>
+      <span>داشبورد معلم</span>
+    </button>
+    <button class="nav-btn" id="nav-parent" onclick="switchView('parent')">
+      <span class="nav-icon">🏡</span>
+      <span>گزارش والدین</span>
+    </button>
+  </nav>
+
+  <script>
+    // 1. Dynamic PWA Manifest (Single-File PWA Support)
+    try {
+      const manifest = {
+        name: "رسا - دستیار هوشمند ریاضی پایه سوم",
+        short_name: "رسا",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#F4F7FF",
+        theme_color: "#4F46E5",
+        dir: "rtl",
+        lang: "fa"
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    } catch (e) {}
+
+    // 2. Persian Digit Helper & Gentle Kid-Friendly Sound Engine
+    const toFa = (num) => String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound-toggle').textContent = soundEnabled ? '🔔 صدا روشن' : '🔕 بی‌صدا';
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const playNote = (freq, start, dur, wave = 'sine', vol = 0.12) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(vol, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + dur);
+        };
+
+        if (type === 'success') {
+          playNote(523.25, now, 0.14, 'triangle', 0.16);
+          playNote(659.25, now + 0.11, 0.16, 'triangle', 0.16);
+          playNote(783.99, now + 0.22, 0.28, 'triangle', 0.18);
+        } else if (type === 'try') {
+          playNote(330, now, 0.14, 'sine', 0.1);
+          playNote(294, now + 0.12, 0.18, 'sine', 0.09);
+        } else if (type === 'pop') {
+          playNote(587.33, now, 0.09, 'sine', 0.11);
+        }
+      } catch (e) {}
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      const icons = ['⭐', '🌟', '🎉', '✨', '🎈', '💛', '💚'];
+      for (let i = 0; i < 22; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.textContent = icons[Math.floor(Math.random() * icons.length)];
+        piece.style.left = (25 + Math.random() * 50) + 'vw';
+        piece.style.top = (25 + Math.random() * 30) + 'vh';
+        piece.style.setProperty('--tx', ((Math.random() - 0.5) * 280) + 'px');
+        piece.style.setProperty('--ty', (-120 + Math.random() * 320) + 'px');
+        piece.style.setProperty('--rot', ((Math.random() - 0.5) * 360) + 'deg');
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 1400);
+      }
+    }
+
+    // 3. Questions Bank based on the Cognitive Error Matrix (BiDi-Safe Structured Expressions)
+    const questions = [
+      {
+        id: 0,
+        skill: "🍎 درک مفهوم ضرب (تکرار گروه‌های مساوی)",
+        story: "سارا ۳ سبد دارد و در هر سبد ۴ سیب قرمز گذاشته است. روی هم چند سیب دارد؟",
+        exprHtml: `
+          <div class="math-expr-wrap dir-ltr">
+            <span class="math-num">۳</span>
+            <span class="math-op">×</span>
+            <span class="math-num">۴</span>
+            <span class="math-op">=</span>
+            <span class="math-qbox">؟</span>
+          </div>`,
+        choices: [7, 12, 9, 14],
+        correct: 12,
+        errorMap: {
+          7: {
+            code: "خلط جمع و ضرب",
+            mascot: "آفرین که تلاش کردی! تو ۳ و ۴ رو با هم جمع کردی، ولی اینجا ۳ تا بسته ۴تایی داریم. بیا با هم سبدها رو بچینیم!",
+            tag: "تشخیص خطا: خلط عملیات جمع و ضرب"
+          }
+        },
+        defaultError: "نزدیک شدی! بیا با هم سبدهای سیب رو ببینیم تا خیلی راحت جواب رو کشف کنی.",
+        scaffoldType: "baskets",
+        scaffoldMax: 3,
+        scaffoldBtn: "🧺 یک سبد ۴تایی اضافه کن",
+        homeGame: {
+          title: "بازی «بسته‌بندی قاشق‌ها» در آشپزخانه",
+          desc: "از فرزندتان بخواهید ۳ بشقاب بیاورد و در هر بشقاب ۴ قاشق یا دانه لوبیا بگذارد؛ سپس تفاوت «۳ به علاوه ۴» با «۳ دسته ۴تایی» را با لمس مستقیم مقایسه کنید."
+        }
+      },
+      {
+        id: 1,
+        skill: "🧺 خاصیت صفر در ضرب",
+        story: "روی میز ۵ سبد کاملاً خالی گذاشته‌ایم (در هر سبد ۰ پرتقال است). روی هم چند پرتقال داریم؟",
+        exprHtml: `
+          <div class="math-expr-wrap dir-ltr">
+            <span class="math-num">۵</span>
+            <span class="math-op">×</span>
+            <span class="math-num">۰</span>
+            <span class="math-op">=</span>
+            <span class="math-qbox">؟</span>
+          </div>`,
+        choices: [5, 0, 1, 50],
+        correct: 0,
+        errorMap: {
+          5: {
+            code: "تعمیم قاعده جمع با صفر",
+            mascot: "خیلی جالبه! در «جمع» عدد ۵ به علاوه ۰ می‌شه ۵، اما در «ضرب» یعنی ۵ تا سبدِ خالی داریم! بیا نگاه کنیم:",
+            tag: "تشخیص خطا: تعمیم قاعده جمع با صفر به ضرب"
+          }
+        },
+        defaultError: "بیا ۵ تا سبد خالی رو با هم بشماریم ببینیم چقدر پرتقال توشون هست!",
+        scaffoldType: "emptyBaskets",
+        scaffoldMax: 5,
+        scaffoldBtn: "👀 داخل سبد بعدی را ببین",
+        homeGame: {
+          title: "بازی «جعبه‌های خالی»",
+          desc: "۴ لیوان خالی روی میز بگذارید و بپرسید «الان در ۴ لیوانِ خالی، چند تا آب‌نبات هست؟» تا مفهوم صفر در ضرب بدون حفظ‌کردن در ذهن کودک تثبیت شود."
+        }
+      },
+      {
+        id: 2,
+        skill: "🪑 مسئله کلامی و آرایه مستطیلی",
+        story: "در کلاس سوم ۴ ردیف میز چیده شده و در هر ردیف ۵ صندلی قرار دارد. کل صندلی‌های کلاس چندتاست؟",
+        exprHtml: `
+          <div class="math-expr-wrap dir-rtl">
+            <span class="math-fa-chip"><b class="math-num-inline">۴</b> ردیفِ <b class="math-num-inline">۵</b>تایی</span>
+            <span class="math-op">=</span>
+            <span class="math-qbox">؟</span>
+          </div>`,
+        choices: [9, 15, 20, 25],
+        correct: 20,
+        errorMap: {
+          9: {
+            code: "ضعف نگاشت مسئله کلامی",
+            mascot: "بیا کلاس رو با هم بچینیم! به جای جمع کردن ۴ و ۵، ردیف‌های ۵تایی صندلی رو روشن کن و بشمار:",
+            tag: "تشخیص خطا: ناتوانی در تبدیل داستان به مدل ضربی"
+          }
+        },
+        defaultError: "بیا ردیف‌های صندلی کلاس رو یکی‌یکی بشماریم تا دقیق به جواب برسی!",
+        scaffoldType: "array",
+        scaffoldMax: 4,
+        scaffoldBtn: "🪑 ردیف بعدی صندلی‌ها را روشن کن",
+        homeGame: {
+          title: "بازی «شانه تخم‌مرغ یا کاشی‌های خانه»",
+          desc: "هنگام دیدن شانه تخم‌مرغ یا ردیف لیوان‌ها، از کودک بخواهید تعداد ردیف‌ها و تعداد هر ردیف را بگوید و با ضرب سریع، کل آن‌ها را حدس بزند."
+        }
+      },
+      {
+        id: 3,
+        skill: "⭐ رابطه عکس ضرب و تقسیم",
+        story: "می‌خواهیم ۲۴ ستاره را در بسته‌های ۶تایی قرار دهیم. چند بسته ۶تایی ساخته می‌شود؟",
+        exprHtml: `
+          <div class="math-expr-wrap dir-ltr">
+            <span class="math-num">۲۴</span>
+            <span class="math-op">÷</span>
+            <span class="math-num">۶</span>
+            <span class="math-op">=</span>
+            <span class="math-qbox">؟</span>
+          </div>`,
+        choices: [3, 4, 6, 18],
+        correct: 4,
+        errorMap: {
+          18: {
+            code: "تفریق به جای تقسیم",
+            mascot: "تو ۶ تا از ۲۴ کم کردی! اما در تقسیم باید ببینیم چند تا دسته ۶تایی توی ۲۴ جا می‌شه. بیا دسته‌بندی کنیم:",
+            tag: "تشخیص خطا: گسستگی شناختی ضرب و تقسیم"
+          }
+        },
+        defaultError: "یادت باشه ضرب و تقسیم دوست صمیمی‌اند! چه عددی در ۶ ضرب می‌شه که بشه ۲۴؟ بیا با هم دسته بسازیم:",
+        scaffoldType: "grouping",
+        scaffoldMax: 4,
+        scaffoldBtn: "⭐ یک بسته ۶تایی جدا کن",
+        homeGame: {
+          title: "بازی «خانواده سه‌نفره اعداد»",
+          desc: "سه عدد مثل ۴، ۶ و ۲۴ را روی تکه کاغذ بنویسید و از کودک بخواهید دو ضرب و دو تقسیم با همین سه عدد بسازد تا پیوند ضرب و تقسیم عمیق شود."
+        }
+      },
+      {
+        id: 4,
+        skill: "🍓 تقسیم با باقی‌مانده",
+        story: "۱۴ توت‌فرنگی را می‌خواهیم به طور مساوی بین ۴ دوست تقسیم کنیم. در پایان چند توت‌فرنگی اضافه (باقی‌مانده) می‌آید؟",
+        exprHtml: `
+          <div class="math-expr-wrap dir-rtl">
+            <span class="math-ltr-pill">
+              <span class="math-num">۱۴</span>
+              <span class="math-op">÷</span>
+              <span class="math-num">۴</span>
+            </span>
+            <span class="math-arrow">⬅️</span>
+            <span class="math-fa-chip">باقی‌مانده</span>
+            <span class="math-op">=</span>
+            <span class="math-qbox">؟</span>
+          </div>`,
+        choices: [2, 6, 4, 3],
+        correct: 2,
+        errorMap: {
+          6: {
+            code: "باقی‌مانده بزرگ‌تر از مقسوم‌علیه",
+            mascot: "دقت کن! اگر ۶ توت‌فرنگی باقی بماند، هنوز می‌تونیم به هر ۴ دوست یه دونه دیگه بدیم! بیا با هم پخش کنیم:",
+            tag: "تشخیص خطا: باقی‌مانده بزرگ‌تر یا مساوی مقسوم‌علیه"
+          },
+          4: {
+            code: "باقی‌مانده مساوی مقسوم‌علیه",
+            mascot: "اگر ۴ توت‌فرنگی اضافه بیاد، یعنی به هر ۴ نفر باز هم یک توت‌فرنگی می‌رسه! بیا دور به دور پخش کنیم:",
+            tag: "تشخیص خطا: درک‌نکردن بیشترین تقسیم ممکن"
+          }
+        },
+        defaultError: "بیا ۱۴ توت‌فرنگی رو دور به دور بین ۴ دوست پخش کنیم ببینیم آخرش چندتا می‌مونه که دیگه به همه نمی‌رسه!",
+        scaffoldType: "remainder",
+        scaffoldMax: 3,
+        scaffoldBtn: "🍓 یک دور به هر ۴ دوست بده",
+        homeGame: {
+          title: "بازی «پخش کردن میوه یا آجیل»",
+          desc: "۱۴ عدد پسته یا کشمش را بین ۴ عضو خانواده پخش کنید و بپرسید: «چرا ۲ تای آخر را دیگر نمی‌توانیم مساوی پخش کنیم؟»"
+        }
+      }
+    ];
+
+    // 4. Live Application State
+    let state = {
+      idx: 0,
+      stars: 0,
+      scaffoldStep: 0,
+      solvedCurrent: false,
+      results: questions.map(() => ({ status: 'pending', errorCode: null, attempts: 0 }))
+    };
+
+    // 5. Render Current Question
+    function renderQuestion() {
+      const q = questions[state.idx];
+      state.scaffoldStep = 0;
+      state.solvedCurrent = false;
+
+      document.getElementById('question-card').style.display = 'block';
+      document.getElementById('complete-card').style.display = 'none';
+      document.getElementById('btn-next').style.display = 'none';
+      document.getElementById('scaffold-box').classList.remove('visible');
+
+      document.getElementById('progress-text').textContent = `🚀 چالش ${toFa(state.idx + 1)} از ${toFa(questions.length)}`;
+      document.getElementById('progress-fill').style.width = `${((state.idx + 1) / questions.length) * 100}%`;
+      document.getElementById('q-skill').textContent = q.skill;
+      document.getElementById('q-story').textContent = q.story;
+      document.getElementById('q-expr').innerHTML = q.exprHtml;
+
+      if (state.idx > 0) {
+        setMascot("عالیه! بریم سراغ چالش بعدی. با آرامش بخون و اگه دوست داشتی دکمه «بشنو» رو بزن 🦉", false, 'normal');
+      }
+
+      const grid = document.getElementById('choices-grid');
+      grid.innerHTML = '';
+      q.choices.forEach(val => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = toFa(val);
+        btn.onclick = () => handleAnswer(val, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function setMascot(text, bounce = false, mood = 'normal') {
+      document.getElementById('mascot-msg').textContent = text;
+      const av = document.getElementById('mascot-avatar');
+      av.classList.remove('bounce', 'mood-celebrate', 'mood-think');
+
+      const eyesNormal = document.getElementById('eyes-normal');
+      const eyesHappy = document.getElementById('eyes-happy');
+      if (eyesNormal && eyesHappy) {
+        eyesNormal.style.display = mood === 'celebrate' ? 'none' : 'block';
+        eyesHappy.style.display = mood === 'celebrate' ? 'block' : 'none';
+      }
+
+      if (mood === 'celebrate') av.classList.add('mood-celebrate');
+      if (mood === 'think') av.classList.add('mood-think');
+
+      if (bounce) {
+        void av.offsetWidth;
+        av.classList.add('bounce');
+      }
+    }
+
+    // 6. Handle Answer & Error Diagnosis
+    function handleAnswer(val, btnEl) {
+      if (state.solvedCurrent) return;
+      const q = questions[state.idx];
+      const res = state.results[state.idx];
+      res.attempts += 1;
+
+      if (val === q.correct) {
+        state.solvedCurrent = true;
+        btnEl.classList.add('correct');
+        btnEl.innerHTML = `✅ ${toFa(val)}`;
+        state.stars += (res.attempts === 1 ? 2 : 1);
+        document.getElementById('star-count').textContent = toFa(state.stars);
+
+        const starBadge = document.getElementById('star-badge');
+        starBadge.classList.remove('pop');
+        void starBadge.offsetWidth;
+        starBadge.classList.add('pop');
+
+        playTone('success');
+        launchConfetti();
+
+        if (res.attempts === 1) {
+          res.status = 'mastered';
+          setMascot("آفرین قهرمان! خیلی دقیق مفهومش رو فهمیدی و ۲ ستاره درخشان گرفتی! 🌟🎉", true, 'celebrate');
+        } else {
+          res.status = 'scaffolded';
+          setMascot("ایول به پشتکارت! با کمک تصویر خودت کشفش کردی و ۱ ستاره تلاش گرفتی! 💪🌟", true, 'celebrate');
+        }
+
+        document.getElementById('btn-next').style.display = 'inline-block';
+        document.getElementById('btn-next').textContent =
+          state.idx === questions.length - 1 ? "پایان ماجراجویی و دیدن نتیجه 🎉" : "بریم چالش بعدی ⬅️";
+      } else {
+        btnEl.classList.add('gentle-try');
+        playTone('try');
+        const diagnosed = q.errorMap[val];
+        res.status = 'struggling';
+        res.errorCode = diagnosed ? diagnosed.code : "خطای مفهومی";
+
+        const msg = diagnosed ? diagnosed.mascot : q.defaultError;
+        const tag = diagnosed ? diagnosed.tag : "داربست‌بندی تصویری (CPA)";
+        setMascot(msg, true, 'think');
+        openScaffold(tag, msg);
+      }
+    }
+
+    function triggerHelp() {
+      playTone('pop');
+      setMascot("چه کار هوشمندانه‌ای که راهنما خواستی! بیا با هم تصویرش رو بسازیم 💡", true, 'think');
+      openScaffold("داربست‌بندی پیشگیرانه (ZPD)", "با زدن دکمه زیر، قدم‌به‌قدم مفهوم مسئله را به‌صورت تصویری ببین:");
+    }
+
+    // 7. Interactive Visual Manipulatives (CPA)
+    function openScaffold(tag, desc) {
+      const q = questions[state.idx];
+      document.getElementById('scaffold-tag').textContent = tag;
+      document.getElementById('scaffold-desc').textContent = desc;
+      document.getElementById('scaffold-action-btn').textContent = q.scaffoldBtn;
+      document.getElementById('scaffold-action-btn').style.display = 'inline-block';
+      document.getElementById('scaffold-box').classList.add('visible');
+      renderVisualStage();
+    }
+
+    function stepScaffold() {
+      const q = questions[state.idx];
+      if (state.scaffoldStep < q.scaffoldMax) {
+        state.scaffoldStep += 1;
+        playTone('pop');
+        renderVisualStage();
+      }
+      if (state.scaffoldStep >= q.scaffoldMax) {
+        document.getElementById('scaffold-action-btn').style.display = 'none';
+      }
+    }
+
+    function renderVisualStage() {
+      const q = questions[state.idx];
+      const stage = document.getElementById('visual-stage');
+      stage.innerHTML = '';
+
+      if (q.scaffoldType === 'baskets') {
+        if (state.scaffoldStep === 0) {
+          stage.innerHTML = `<span style="color:var(--muted); font-size:13px; font-weight:700;">👇 دکمه زیر را بزن تا ۳ سبد سیب را یکی‌یکی بچینیم...</span>`;
+          return;
+        }
+        for (let i = 1; i <= state.scaffoldStep; i++) {
+          stage.innerHTML += `
+            <div class="basket">
+              <div class="basket-items">🍎🍎🍎🍎</div>
+              <div class="basket-label">سبد ${toFa(i)} ← تا اینجا ${toFa(i * 4)} سیب</div>
+            </div>`;
+        }
+        if (state.scaffoldStep === 3) {
+          stage.innerHTML += `<div style="width:100%; text-align:center; font-weight:900; color:#047857; font-size:14px;">🎉 ۳ سبد ۴تایی شد ${toFa(12)} سیب! حالا جواب درست رو انتخاب کن.</div>`;
+        }
+      }
+
+      else if (q.scaffoldType === 'emptyBaskets') {
+        const count = Math.max(1, state.scaffoldStep);
+        for (let i = 1; i <= count; i++) {
+          stage.innerHTML += `
+            <div class="basket empty">
+              <div class="basket-items">🧺💨</div>
+              <div class="basket-label">سبد ${toFa(i)}: خالی (۰ پرتقال)</div>
+            </div>`;
+        }
+        if (state.scaffoldStep === 5) {
+          stage.innerHTML += `<div style="width:100%; text-align:center; font-weight:900; color:#047857; font-size:14px;">✨ ۵ سبدِ خالی یعنی مجموعاً ۰ پرتقال! حالا دوباره جواب درست رو انتخاب کن.</div>`;
+        }
+      }
+
+      else if (q.scaffoldType === 'array') {
+        for (let r = 1; r <= 4; r++) {
+          const lit = r <= state.scaffoldStep;
+          stage.innerHTML += `
+            <div class="chair-row ${lit ? 'lit' : ''}">
+              <span style="font-size:13px; font-weight:900; min-width:68px; color:${lit ? '#065F46' : '#64748B'};">ردیف ${toFa(r)}:</span>
+              <span style="font-size:20px; letter-spacing:4px;">🪑🪑🪑🪑🪑</span>
+              <span style="font-size:13px; font-weight:900; color:#4F46E5; min-width:60px;">${lit ? '⭐ ' + toFa(r * 5) : ''}</span>
+            </div>`;
+        }
+      }
+
+      else if (q.scaffoldType === 'grouping') {
+        const rem = 24 - (state.scaffoldStep * 6);
+        for (let g = 1; g <= state.scaffoldStep; g++) {
+          stage.innerHTML += `
+            <div class="basket">
+              <div class="basket-items">⭐⭐⭐⭐⭐⭐</div>
+              <div class="basket-label">بسته ${toFa(g)} (۶ ستاره)</div>
+            </div>`;
+        }
+        stage.innerHTML += `
+          <div class="star-pool">
+            <div style="font-size:12px; font-weight:800; color:#5B21B6; letter-spacing:0; margin-bottom:4px;">
+              ${rem > 0 ? `ستاره‌های باقی‌مانده برای بسته‌بندی: ${toFa(rem)} عدد` : '🎉 همه ۲۴ ستاره در ۴ بسته ۶تایی جا شدند!'}
+            </div>
+            <div>${rem > 0 ? '⭐'.repeat(rem) : '✨📦📦📦📦✨'}</div>
+          </div>`;
+      }
+
+      else if (q.scaffoldType === 'remainder') {
+        const perFriend = state.scaffoldStep;
+        const left = 14 - (perFriend * 4);
+        const friends = [
+          { name: 'علی', icon: '👦' },
+          { name: 'مریم', icon: '👧' },
+          { name: 'رضا', icon: '🧒' },
+          { name: 'سارا', icon: '👧🏻' }
+        ];
+        friends.forEach(f => {
+          stage.innerHTML += `
+            <div class="friend-card">
+              <div class="friend-avatar">${f.icon}</div>
+              <div class="friend-name">${f.name} (${toFa(perFriend)} عدد)</div>
+              <div class="basket-items">${'🍓'.repeat(perFriend) || '🍽️'}</div>
+            </div>`;
+        });
+        stage.innerHTML += `
+          <div class="bowl-box">
+            <div style="font-size:13px; font-weight:900; color:${left < 4 ? '#047857' : '#9A3412'};">
+              🥣 ظرف توت‌فرنگی‌های باقی‌مانده (${toFa(left)} عدد):
+            </div>
+            <div style="font-size:22px; letter-spacing:2px; margin:4px 0;">${'🍓'.repeat(left)}</div>
+            <div style="font-size:12px; font-weight:800; color:${left < 4 ? '#065F46' : '#B45309'};">
+              ${left < 4 ? '✅ دیگر به هر ۴ دوست نمی‌رسد، پس باقی‌مانده همین عدد است!' : 'هنوز می‌توانیم یک دور دیگر به هر ۴ نفر بدهیم 👇'}
+            </div>
+          </div>`;
+      }
+    }
+
+    function nextQuestion() {
+      if (state.idx < questions.length - 1) {
+        state.idx += 1;
+        renderQuestion();
+      } else {
+        document.getElementById('question-card').style.display = 'none';
+        document.getElementById('complete-card').style.display = 'block';
+        launchConfetti();
+        playTone('success');
+        setMascot("هوراا! مأموریت امروزت با موفقیت کامل شد! تو فوق‌العاده‌ای! 🎉🏆", true, 'celebrate');
+      }
+    }
+
+    function resetDemo() {
+      state.idx = 0;
+      state.stars = 0;
+      state.results = questions.map(() => ({ status: 'pending', errorCode: null, attempts: 0 }));
+      document.getElementById('star-count').textContent = '۰';
+      setMascot("دوباره شروع کردیم! با آرامش و دقت بریم جلو قهرمان 🦉", false, 'normal');
+      renderQuestion();
+    }
+
+    // 8. Audio Narration (Web Speech API)
+    function speakCurrent() {
+      const q = questions[state.idx];
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(q.story);
+        utter.lang = 'fa-IR';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+      setMascot("🔊 در حال خواندن صورت مسئله: «" + q.story + "»");
+    }
+
+    // 9. Live Teacher Heatmap & Parent Report Sync
+    function statusBadge(status) {
+      if (status === 'mastered') return '<span class="heat-cell heat-green">تسلط کامل</span>';
+      if (status === 'scaffolded') return '<span class="heat-cell heat-amber">نیاز به تمرین</span>';
+      if (status === 'struggling') return '<span class="heat-cell heat-red">خطای مفهومی</span>';
+      return '<span class="heat-cell heat-gray">انجام نشده</span>';
+    }
+
+    function renderTeacherDashboard() {
+      const demoStudents = [
+        { name: "سارا احمدی", s: ['mastered', 'mastered', 'mastered', 'scaffolded', 'mastered'] },
+        { name: "امیرعلی کریمی", s: ['mastered', 'scaffolded', 'mastered', 'mastered', 'struggling'] },
+        { name: "نازنین محمدی", s: ['mastered', 'mastered', 'scaffolded', 'mastered', 'scaffolded'] },
+        { name: "پارسا رضایی ⚠️", s: ['struggling', 'struggling', 'struggling', 'struggling', 'pending'] }
+      ];
+
+      const tbody = document.getElementById('heatmap-body');
+      let html = `
+        <tr class="live-row">
+          <td>⭐ دانش‌آموز فعلی (تست زنده)</td>
+          ${state.results.map(r => `<td>${statusBadge(r.status)}</td>`).join('')}
+        </tr>`;
+
+      demoStudents.forEach(st => {
+        html += `
+          <tr>
+            <td>${st.name}</td>
+            ${st.s.map(x => `<td>${statusBadge(x)}</td>`).join('')}
+          </tr>`;
+      });
+      tbody.innerHTML = html;
+
+      // Dynamic Recommendation
+      const weak = state.results
+        .map((r, i) => ({ r, q: questions[i] }))
+        .filter(item => item.r.status === 'struggling' || item.r.status === 'scaffolded');
+
+      const recEl = document.getElementById('teacher-recommendation');
+      if (weak.length > 0) {
+        recEl.innerHTML = `بر اساس داده‌های زنده امروز، بیشترین نیاز به مداخله در مبحث <strong>«${weak[0].q.skill}»</strong> (الگوی خطا: ${weak[0].r.errorCode || 'نیاز به تثبیت تصویری'}) ثبت شده است. پیشنهاد می‌شود ۵ دقیقه ابتدای جلسه فردا با دست‌ورزی گروهی روی همین مفهوم مرور شود.`;
+      } else {
+        recEl.innerHTML = `بیش از ۷۰٪ کلاس در مفهوم پایه ضرب به تسلط رسیده‌اند. پیشنهاد می‌شود در جلسه فردا تمرکز تمرین کلاسی روی <strong>«تقسیم با باقی‌مانده»</strong> و مسائل کلامی ترکیبی قرار گیرد.`;
+      }
+    }
+
+    function renderParentReport() {
+      const done = state.results.filter(r => r.status !== 'pending');
+      const mastered = state.results.filter(r => r.status === 'mastered').length;
+      const scaffolded = state.results.filter(r => r.status === 'scaffolded').length;
+      const firstWeakIdx = state.results.findIndex(r => r.status === 'scaffolded' || r.status === 'struggling');
+
+      const summaryEl = document.getElementById('parent-summary');
+      if (done.length === 0) {
+        summaryEl.textContent = "هنوز تمرینی در جلسه امروز ثبت نشده است. کافی است یکی دو چالش در بخش «محیط دانش‌آموز» حل شود تا گزارش اختصاصی شما اینجا نمایش داده شود.";
+      } else {
+        summaryEl.innerHTML = `فرزند شما امروز <strong>${toFa(done.length)} چالش</strong> از فصل ضرب و تقسیم را انجام داد؛ در <strong>${toFa(mastered)} مورد</strong> در اولین تلاش موفق شد و در <strong>${toFa(scaffolded)} مورد</strong> با استفاده از راهنمای تصویری و پشتکار خودش به جواب درست رسید.`;
+      }
+
+      const efficacy = done.length === 0 ? 80 : Math.min(100, Math.round(((mastered + scaffolded) / Math.max(1, done.length)) * 100));
+      document.getElementById('efficacy-percent').textContent = toFa(efficacy) + '٪';
+      document.getElementById('efficacy-bar').style.width = efficacy + '%';
+
+      const targetQ = firstWeakIdx >= 0 ? questions[firstWeakIdx] : questions[0];
+      document.getElementById('home-game-title').textContent = targetQ.homeGame.title;
+      document.getElementById('home-game-desc').textContent = targetQ.homeGame.desc;
+    }
+
+    // 10. View Switcher
+    function switchView(name) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.getElementById('nav-' + name).classList.add('active');
+
+      if (name === 'teacher') renderTeacherDashboard();
+      if (name === 'parent') renderParentReport();
+    }
+
+    // Init safely on page load
+    try {
+      renderQuestion();
+    } catch (e) {
+      console.error('Initialization error:', e);
+    }
+  </script>
+</body>
+</html>
